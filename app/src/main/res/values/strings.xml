@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NextUI</string>
+    <string name="restriction_start_url_title">Start URL</string>
+    <string name="restriction_start_url_desc">URL opened on launch</string>
+    <string name="restriction_lock_domain_title">Lock domain</string>
+    <string name="restriction_lock_domain_desc">Allow only the start URL host, block all others</string>
+</resources>
