@@ -1,17 +1,49 @@
-plugins {
-    id 'com.android.application'
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:9.5.3'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+def appVersionName = '1.0'
+def appId = 'com.MootComb.NextUI'
+def sdkVersion = 36
+def minSdkVersion = 24
+
+apply plugin: 'com.android.application'
+
+def appVersionCode = {
+    def parts = appVersionName.tokenize('.').collect { it.toInteger() }
+    while (parts.size() < 3) parts << 0
+    return parts[0] * 10000 + parts[1] * 100 + parts[2]
+}()
+
+def keystorePropertiesFile = rootProject.file("keystore.properties")
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
 
 android {
-    namespace 'com.MootComb.NextUI'
-    compileSdk 36
+    namespace appId
+    compileSdk sdkVersion
 
     defaultConfig {
-        applicationId "com.MootComb.NextUI"
-        minSdk 24
+        applicationId appId
+        minSdk minSdkVersion
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode appVersionCode
+        versionName appVersionName
     }
 
     signingConfigs {
