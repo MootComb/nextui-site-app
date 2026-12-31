@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace 'com.MootComb.NextUI'
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
         applicationId "com.MootComb.NextUI"
@@ -29,4 +29,18 @@ android {
             signingConfig signingConfigs.release
         }
     }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation platform('com.google.firebase:firebase-bom:33.0.0')
+    implementation 'com.google.firebase:firebase-messaging'
+    implementation 'org.unifiedpush.android:embedded-fcm-distributor:3.0.0'
+    implementation 'androidx.webkit:webkit:1.14.0'
+    implementation 'androidx.credentials:credentials:1.5.0'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.5.0'
 }
