@@ -17,7 +17,7 @@ allprojects {
 
 def appVersionName = '1.0'
 def appId = 'com.MootComb.NextUI'
-def sdkVersion = 36
+def sdkVersion = 37
 def minSdkVersion = 24
 
 apply plugin: 'com.android.application'
@@ -34,6 +34,8 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
 
+def hasReleaseKeystore = keystorePropertiesFile.exists()
+
 android {
     namespace appId
     compileSdk sdkVersion
@@ -41,30 +43,29 @@ android {
     defaultConfig {
         applicationId appId
         minSdk minSdkVersion
-        targetSdk 34
+        targetSdk sdkVersion
         versionCode appVersionCode
         versionName appVersionName
     }
 
     signingConfigs {
         release {
-            storeFile file("../release.keystore")
-            storePassword System.getenv("KEYSTORE_PASSWORD")
-            keyAlias System.getenv("KEY_ALIAS")
-            keyPassword System.getenv("KEY_PASSWORD")
+            if (hasReleaseKeystore) {
+                storeFile file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            }
         }
     }
 
     buildTypes {
         release {
+            if (hasReleaseKeystore) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
-            signingConfig signingConfigs.release
         }
-    }
-
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
     }
 }
 
