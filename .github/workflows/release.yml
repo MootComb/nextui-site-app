@@ -60,7 +60,7 @@ jobs:
         echo "Version: $VERSION, Date: $DATE"
 
     - name: Build Release APK
-      run: gradlew assembleRelease --stacktrace --info
+      run: gradle assembleRelease --stacktrace --info
 
     - name: Create GitHub Release
       uses: softprops/action-gh-release@v2
